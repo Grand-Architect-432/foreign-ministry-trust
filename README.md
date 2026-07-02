@@ -50,22 +50,25 @@ Every image placeholder in the site looks like this:
 📷 White Sands Footprint Excavation  /  Bluefish Caves, Yukon
 ```
 
-To replace a placeholder with a real image:
-
-1. Open `src/App.jsx`
-2. Find the `ImageSlot` component — it shows: `📷 {label}`
-3. You can replace it with a real `<img>` tag:
+Each of these is rendered by an `<ImageSlot />` component in `src/App.jsx`, for example:
 
 ```jsx
-<img
-  src="/images/your-photo.jpg"
-  alt="Description of image"
-  style={{ width: '100%', borderRadius: '3px', marginBottom: '28px' }}
+<ImageSlot label="White Sands Footprint Excavation  /  Bluefish Caves, Yukon  /  Monte Verde, Chile" />
+```
+
+To turn any placeholder into a real photo:
+
+1. Drop your image file into the `public/images/` folder (e.g. `public/images/white-sands.jpg`)
+2. In `src/App.jsx`, add a `src` prop to that `ImageSlot`, pointing at the file:
+
+```jsx
+<ImageSlot
+  src="/images/white-sands.jpg"
+  label="White Sands Footprint Excavation  /  Bluefish Caves, Yukon  /  Monte Verde, Chile"
 />
 ```
 
-4. Place your image files inside the `public/images/` folder
-5. Rebuild and redeploy
+That's it — no need to write raw `<img>` markup. The `label` becomes the caption under the photo. Leave `src` off and the slot goes back to showing the dashed placeholder, so you can fill in photos one at a time as you get them. Then rebuild and redeploy.
 
 ---
 
