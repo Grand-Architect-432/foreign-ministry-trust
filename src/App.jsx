@@ -460,7 +460,29 @@ function Quote({ children }) {
   )
 }
 
-function ImageSlot({ label }) {
+function ImageSlot({ label, src, alt }) {
+  if (src) {
+    return (
+      <figure style={{ margin: '0 0 28px' }}>
+        <img
+          src={src}
+          alt={alt || label}
+          style={{
+            display: 'block',
+            width: '100%',
+            borderRadius: '3px',
+            border: `1px solid ${C.stoneMid}`,
+          }}
+        />
+        {label && (
+          <figcaption style={{ fontSize: '11px', letterSpacing: '1px', color: C.creamDim, textAlign: 'center', marginTop: '10px', lineHeight: '1.6' }}>
+            {label}
+          </figcaption>
+        )}
+      </figure>
+    )
+  }
+
   return (
     <div style={{
       background: C.stone,
